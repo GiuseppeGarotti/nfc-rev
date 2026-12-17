@@ -1,43 +1,110 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SRT Express Wash</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SRT Express Wash – Lavanderia self-service</title>
+<meta name="description" content="SRT Express Wash, lavanderia self-service a Frattamaggiore e Cardito. Seguici sui social, scrivici su WhatsApp, trova le sedi.">
+<meta name="theme-color" content="#eaf2fb">
 <meta property="og:title" content="SRT Express Wash - Lavanderia self-service">
 <meta property="og:image" content="srt-express-wash-v5.jpg">
-<link rel="preload" as="image" href="srt-express-wash-v5.webp" type="image/webp">
+<link rel="preload" as="image" href="srt-testata.webp" type="image/webp">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; background: #eaf2fb; }
-  body { display: flex; justify-content: center; }
-  .wrap { position: relative; width: 100%; max-width: 560px; line-height: 0; }
-  .wrap img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
-  a.hs { position: absolute; display: block; border-radius: 4%; }
-  a.hs:active { background: rgba(0,0,0,.08); }
-  /* percentuali misurate sull'immagine 1024x1536 */
-  .ig  { left: 16.1%; width: 68.1%; top: 36.5%; height: 8.5%; }
-  .fb  { left: 16.1%; width: 68.1%; top: 45.8%; height: 8.7%; }
-  .wa1 { left: 15.1%; width: 34.2%; top: 55.5%; height: 9.5%; }
-  .wa2 { left: 50.9%; width: 34.2%; top: 55.5%; height: 9.5%; }
-  .rev { left: 14.6%; width: 70.8%; top: 66.4%; height: 8.0%; }
-  .s1  { left: 5.9%;  width: 41.7%; top: 80.7%; height: 7.2%; }
-  .s2  { left: 54.0%; width: 40.2%; top: 80.7%; height: 7.2%; }
+  :root { --navy: #0b2c75; --blue: #1760d6; --red: #e3262b; --bg: #eaf2fb; }
+  html, body { margin: 0; background: var(--bg); }
+  body { display: flex; justify-content: center; font-family: "Helvetica Neue", Arial, sans-serif; color: var(--navy); }
+  .page { width: 100%; max-width: 480px; min-height: 100vh; padding-bottom: 36px;
+          background: linear-gradient(180deg, var(--bg) 0, #f7fbff 55%, #dbe9f9 100%); }
+  .hero { display: block; width: 100%; height: auto; aspect-ratio: 1024/412;
+          -webkit-mask-image: linear-gradient(#000 94%, transparent); mask-image: linear-gradient(#000 94%, transparent); }
+  .inner { padding: 14px 6% 0; }
+  .titolo { text-align: center; margin: 0 0 18px; }
+  .titolo p { margin: 0 0 2px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--red); font-weight: 700; }
+  .titolo h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 29px; line-height: 1.15; color: var(--navy); }
+  .titolo span { display: block; margin-top: 6px; font-size: 13px; color: #36507f; }
+
+  a.b { display: flex; align-items: center; justify-content: center; gap: 11px; padding: 16px 10px; border-radius: 18px;
+        text-decoration: none; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; font-size: 14px; color: #fff;
+        box-shadow: 0 8px 18px rgba(11,44,117,.22), inset 0 1px 0 rgba(255,255,255,.3); transition: transform .12s; }
+  a.b:active { transform: scale(.97); }
+  a.b svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  .ig { background: linear-gradient(90deg, #f58529, #dd2a7b 50%, #8134af); }
+  .fb { background: linear-gradient(180deg, #1c6bea, #0b3fa8); }
+  .wa { background: linear-gradient(180deg, #17b04a, #0a7d31); flex-direction: column; gap: 4px; font-size: 12px; padding: 14px 6px; text-align: center; line-height: 1.2; }
+  .wa b { display: block; background: #fff; color: #0a7d31; border-radius: 99px; padding: 4px 10px; font-size: 13px; letter-spacing: .02em; }
+  .rev { background: linear-gradient(180deg, #123b95, var(--navy)); }
+  .maps { background: linear-gradient(180deg, #1c6bea, #0b3fa8); font-size: 13px; padding: 14px 10px; }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+
+  .card { margin-top: 26px; border-radius: 22px; padding: 22px 18px; text-align: center; background: #fff;
+          border: 2px solid #cfe0f6; box-shadow: 0 10px 28px rgba(11,44,117,.12); }
+  .card small { display: block; letter-spacing: .22em; text-transform: uppercase; font-size: 10.5px; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+  .card h2 { margin: 0 0 4px; font-family: Georgia, serif; font-style: italic; font-size: 22px; color: var(--navy); }
+  .card p { margin: 0 0 14px; font-size: 14.5px; line-height: 1.5; color: #36507f; }
+  .sede { text-align: left; padding: 14px; border: 1.5px solid #cfe0f6; border-radius: 16px; margin-top: 12px; }
+  .sede h3 { margin: 0 0 2px; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); }
+  .sede p { margin: 0 0 12px; font-size: 14px; }
+  .stars { color: #f2b01e; letter-spacing: .25em; font-size: 21px; margin-bottom: 6px; }
+
+  footer { margin-top: 28px; text-align: center; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #5b74a3; }
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .6s ease forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .05s } .d2 { animation-delay: .15s } .d3 { animation-delay: .25s } .d4 { animation-delay: .35s } .d5 { animation-delay: .45s }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <picture>
-      <source srcset="srt-express-wash-v5.webp" type="image/webp">
-      <img src="srt-express-wash-v5.jpg" width="1024" height="1536" alt="SRT Express Wash - Lavanderia self-service" draggable="false" fetchpriority="high" decoding="async">
-    </picture>
-    <a class="hs ig" href="https://www.instagram.com/srt_expresswash?srtk=Zml3OHprY280ZTc5&utm_source=qr" target="_blank" rel="noopener" aria-label="Seguici su Instagram"></a>
-    <a class="hs fb" href="https://www.facebook.com/share/1A8iFdSUJb/" target="_blank" rel="noopener" aria-label="Seguici su Facebook"></a>
-    <a class="hs wa1" href="https://wa.me/393533752804" target="_blank" rel="noopener" aria-label="WhatsApp sede Frattamaggiore"></a>
-    <a class="hs wa2" href="https://wa.me/393532009166" target="_blank" rel="noopener" aria-label="WhatsApp sede Cardito"></a>
-    <a class="hs rev" href="https://search.google.com/local/writereview?placeid=ChIJXZOTr0gHOxMRsaa7ZxnRL-k" target="_blank" rel="noopener" aria-label="Lascia una recensione su Google"></a>
-    <a class="hs s1" href="https://maps.app.goo.gl/qvhzjKuB9HfAK9Wy5?g_st=ic" target="_blank" rel="noopener" aria-label="Sede Frattamaggiore"></a>
-    <a class="hs s2" href="https://maps.app.goo.gl/1H7pieVro2GWfZj3A?g_st=ic" target="_blank" rel="noopener" aria-label="Sede Cardito"></a>
+<main class="page">
+  <picture>
+    <source srcset="srt-testata.webp" type="image/webp">
+    <img class="hero" src="srt-testata.jpg" width="1024" height="412" alt="SRT Express Wash - Lavanderia self-service" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="inner">
+    <div class="titolo rise d1">
+      <p>Frattamaggiore · Cardito</p>
+      <h1>Seguici sui nostri Social</h1>
+      <span>Resta sempre aggiornato su offerte, novità e promozioni!</span>
+    </div>
+
+    <nav class="stack rise d2">
+      <a class="b ig" href="https://www.instagram.com/srt_expresswash?srtk=Zml3OHprY280ZTc5&utm_source=qr" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6" fill="currentColor"/></svg>Seguici su Instagram</a>
+      <a class="b fb" href="https://www.facebook.com/share/1A8iFdSUJb/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>Seguici su Facebook</a>
+    </nav>
+    <div class="row rise d2">
+      <a class="b wa" href="https://wa.me/393533752804" target="_blank" rel="noopener">WhatsApp<br>Frattamaggiore<b>353 375 2804</b></a>
+      <a class="b wa" href="https://wa.me/393532009166" target="_blank" rel="noopener">WhatsApp<br>Cardito<b>353 200 9166</b></a>
+    </div>
+
+    <section class="card rise d3">
+      <div class="stars">★★★★★</div>
+      <h2>Ti sei trovato bene?</h2>
+      <p>La tua opinione è importante! Una recensione su Google ci aiuta a farci conoscere. Bastano 30 secondi.</p>
+      <a class="b rev" href="https://search.google.com/local/writereview?placeid=ChIJXZOTr0gHOxMRsaa7ZxnRL-k" target="_blank" rel="noopener">Lascia una recensione</a>
+    </section>
+
+    <section class="card rise d4">
+      <small>Le nostre sedi</small>
+      <h2>Vieni a trovarci</h2>
+      <div class="sede">
+        <h3>Frattamaggiore</h3>
+        <p>Via Alessandro Volta, 6</p>
+        <a class="b maps" href="https://maps.app.goo.gl/qvhzjKuB9HfAK9Wy5?g_st=ic" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>Portami qui</a>
+      </div>
+      <div class="sede">
+        <h3>Cardito</h3>
+        <p>Angolo via Gramsci – via Giacomo Matteotti</p>
+        <a class="b maps" href="https://maps.app.goo.gl/1H7pieVro2GWfZj3A?g_st=ic" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>Portami qui</a>
+      </div>
+    </section>
+
+    <footer class="rise d5">SRT Express Wash · Pulito, sempre.</footer>
   </div>
+</main>
 </body>
 </html>
